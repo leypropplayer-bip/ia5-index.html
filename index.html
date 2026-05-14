@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HookFlow AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#00ff9940,transparent 25%),
+radial-gradient(circle at bottom right,#0099ff30,transparent 25%),
+#050505;
+z-index:-1;
+}
+
+.container{
+width:90%;
+max-width:1300px;
+margin:auto;
+padding-top:50px;
+padding-bottom:80px;
+}
+
+.logo{
+font-size:65px;
+font-weight:800;
+text-align:center;
+background:linear-gradient(90deg,#00ff99,#00aaff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+text-align:center;
+margin-top:15px;
+font-size:20px;
+color:#bdbdbd;
+line-height:1.7;
+}
+
+.top-bar{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.top-bar button{
+padding:14px 22px;
+border:none;
+border-radius:14px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+background:linear-gradient(90deg,#00ff99,#00aaff);
+color:black;
+}
+
+.top-bar button:hover{
+transform:scale(1.05);
+}
+
+.generator{
+margin-top:50px;
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+}
+
+textarea{
+width:100%;
+height:120px;
+border:none;
+border-radius:18px;
+padding:20px;
+background:#0f0f0f;
+color:white;
+font-size:17px;
+resize:none;
+margin-bottom:20px;
+}
+
+.result{
+margin-top:25px;
+background:#0f0f0f;
+padding:35px;
+border-radius:22px;
+min-height:180px;
+font-size:27px;
+line-height:1.7;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+animation:fade 0.4s;
+}
+
+.actions{
+margin-top:25px;
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.action-btn{
+padding:13px 20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:#111;
+color:white;
+transition:0.3s;
+}
+
+.action-btn:hover{
+background:#1c1c1c;
+}
+
+.section-title{
+margin-top:80px;
+margin-bottom:30px;
+font-size:45px;
+font-weight:800;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:#101010;
+padding:30px;
+border-radius:22px;
+border:1px solid rgba(255,255,255,0.05);
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(0,255,153,0.15);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#00ff99;
+}
+
+.card p{
+color:#bdbdbd;
+line-height:1.6;
+}
+
+.stats{
+margin-top:70px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.stat{
+background:#101010;
+padding:30px;
+border-radius:22px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.stat h2{
+font-size:45px;
+color:#00ff99;
+}
+
+.stat p{
+margin-top:10px;
+color:#bdbdbd;
+}
+
+.history{
+margin-top:70px;
+background:#101010;
+padding:30px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.history h2{
+margin-bottom:20px;
+}
+
+.history-list{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.history-item{
+background:#0f0f0f;
+padding:18px;
+border-radius:14px;
+color:#bdbdbd;
+}
+
+.email-box{
+margin-top:70px;
+background:#101010;
+padding:45px;
+border-radius:30px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.email-box input{
+margin-top:20px;
+width:100%;
+max-width:450px;
+padding:16px;
+border:none;
+border-radius:14px;
+background:#1b1b1b;
+color:white;
+font-size:16px;
+}
+
+.email-box button{
+margin-top:20px;
+padding:15px 25px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#00ff99,#00aaff);
+font-weight:700;
+cursor:pointer;
+}
+
+.footer{
+margin-top:90px;
+text-align:center;
+color:#777;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(10px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+<div class="logo">
+HookFlow AI
+</div>
+
+<div class="subtitle">
+AI startup platform for viral content, business ideas, captions,
+TikTok scripts, monetization and creator growth.
+</div>
+
+<div class="top-bar">
+
+<button onclick="generate('hooks')">⚡ Hooks</button>
+<button onclick="generate('business')">💰 Business</button>
+<button onclick="generate('bio')">🔥 Bio</button>
+<button onclick="generate('motivation')">🚀 Motivation</button>
+<button onclick="generate('captions')">🎬 Captions</button>
+<button onclick="generate('money')">🧠 Money</button>
+<button onclick="generateScript()">📜 TikTok Script</button>
+
+</div>
+
+<div class="generator">
+
+<textarea id="prompt" placeholder="Write a topic... ex: business, luxury, motivation"></textarea>
+
+<div class="result" id="result">
+AI generation will appear here.
+</div>
+
+<div class="actions">
+
+<button class="action-btn" onclick="copyText()">📋 Copy</button>
+
+<button class="action-btn" onclick="generateRandom()">🎲 Random</button>
+
+<button class="action-btn" onclick="shareText()">📤 Share</button>
+
+<button class="action-btn" onclick="saveFavorite()">⭐ Favorite</button>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2 id="counter">0</h2>
+<p>AI Generations</p>
+</div>
+
+<div class="stat">
+<h2>24/7</h2>
+<p>Global Access</p>
+</div>
+
+<div class="stat">
+<h2>AI</h2>
+<p>Smart Startup Engine</p>
+</div>
+
+<div class="stat">
+<h2>FREE</h2>
+<p>Freemium Model</p>
+</div>
+
+</div>
+
+<div class="section-title">
+Startup Features
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="showFeature('ai')">
+<h3>⚡ AI Content</h3>
+<p>Generate viral AI content instantly.</p>
+</div>
+
+<div class="card" onclick="showFeature('growth')">
+<h3>📈 Growth</h3>
+<p>Grow audience and engagement faster.</p>
+</div>
+
+<div class="card" onclick="showFeature('global')">
+<h3>🌍 Global</h3>
+<p>Accessible from anywhere in the world.</p>
+</div>
+
+<div class="card" onclick="showFeature('money')">
+<h3>💸 Monetization</h3>
+<p>Turn traffic into income streams.</p>
+</div>
+
+<div class="card" onclick="showFeature('mobile')">
+<h3>📱 Mobile App</h3>
+<p>Optimized for phones and creators.</p>
+</div>
+
+<div class="card" onclick="showFeature('premium')">
+<h3>🔥 Premium</h3>
+<p>Unlimited generation & advanced tools.</p>
+</div>
+
+</div>
+
+<div class="history">
+
+<h2>🕒 Recent Generations</h2>
+
+<div class="history-list" id="historyList">
+
+<div class="history-item">
+No generations yet.
+</div>
+
+</div>
+
+</div>
+
+<div class="email-box">
+
+<h2>Join the AI creator movement</h2>
+
+<input type="email" placeholder="Enter your email">
+
+<br>
+
+<button onclick="fakeSubscribe()">
+Join Free
+</button>
+
+</div>
+
+<div class="footer">
+HookFlow AI © 2026 — Future of AI creator tools.
+</div>
+
+</div>
+
+<script>
+
+let total = 0;
+
+const historyData = [];
+
+const data = {
+
+hooks:[
+"Personne ne parle encore de cette stratégie secrète.",
+"Tu peux commencer avec seulement un téléphone.",
+"Le futur appartient aux créateurs.",
+"Cette idée peut devenir énorme.",
+"Le business le plus sous-estimé de 2026.",
+"Le système que les créateurs utilisent pour devenir viraux."
+],
+
+business:[
+"Créer une agence TikTok IA.",
+"Créer une IA de captions.",
+"Créer un SaaS sans coder.",
+"Créer une chaîne Shorts automatisée.",
+"Créer une marque TikTok anonyme.",
+"Créer un business de newsletters."
+],
+
+bio:[
+"Future millionaire building in silence.",
+"Dream big. Move smart.",
+"Focused on success.",
+"Creating my empire.",
+"Silent moves only."
+],
+
+motivation:[
+"Le succès aime la discipline.",
+"Travaille pendant que les autres dorment.",
+"La constance bat le talent.",
+"Ton futur dépend de toi.",
+"Commence avant d’être prêt."
+],
+
+captions:[
+"POV: tu découvres enfin comment réussir.",
+"Le futur appartient aux créateurs.",
+"Personne n’est prêt pour ça.",
+"Cette tendance explose actuellement.",
+"Commence maintenant."
+],
+
+money:[
+"Créer un outil IA viral.",
+"Créer un business automatisé.",
+"Monétiser une audience TikTok.",
+"Créer une plateforme d’outils IA.",
+"Créer un business de contenu."
+]
+
+};
+
+const features = {
+
+ai:[
+"⚡ AI Content → génération intelligente et rapide.",
+"🧠 Smart AI → inspiré des plateformes IA modernes."
+],
+
+growth:[
+"📈 Growth → aide les créateurs à devenir viraux.",
+"🚀 Startup Growth → construit pour l’audience."
+],
+
+global:[
+"🌍 Global → accessible dans le monde entier.",
+"🌐 Cloud Based → fonctionne directement en ligne."
+],
+
+money:[
+"💸 Monetization → transforme le trafic en argent.",
+"💰 Premium Plans → possibilité d’abonnements."
+],
+
+mobile:[
+"📱 Mobile First → parfait pour téléphone.",
+"📲 App Ready → peut devenir une application mobile."
+],
+
+premium:[
+"🔥 Premium Features → génération illimitée.",
+"⭐ Advanced Tools → outils avancés pour créateurs."
+]
+
+};
+
+function getRandom(array){
+
+return array[Math.floor(Math.random()*array.length)];
+
+}
+
+function updateHistory(text){
+
+historyData.unshift(text);
+
+if(historyData.length > 6){
+historyData.pop();
+}
+
+const historyList =
+document.getElementById("historyList");
+
+historyList.innerHTML = "";
+
+historyData.forEach(item=>{
+
+historyList.innerHTML += `
+<div class="history-item">${item}</div>
+`;
+
+});
+
+}
+
+function generate(type){
+
+const random = getRandom(data[type]);
+
+document.getElementById("result").innerHTML = `
+<div>
+<div style="
+font-size:14px;
+color:#00ff99;
+margin-bottom:15px;
+font-weight:bold;
+letter-spacing:1px;
+">
+AI GENERATED
+</div>
+
+${random}
+</div>
+`;
+
+total++;
+
+document.getElementById("counter").innerHTML = total;
+
+updateHistory(random);
+
+}
+
+function generateRandom(){
+
+const keys = Object.keys(data);
+
+const randomKey =
+keys[Math.floor(Math.random()*keys.length)];
+
+generate(randomKey);
+
+}
+
+function generateScript(){
+
+const topic =
+document.getElementById("prompt").value || "business";
+
+const script = `
+🎬 HOOK:
+“Personne ne parle encore de ${topic}...”
+
+📖 SCRIPT:
+Voici pourquoi ${topic} devient énorme actuellement.
+Les créateurs intelligents commencent maintenant.
+
+🚀 CTA:
+Suis la page pour plus d’idées virales.
+`;
+
+document.getElementById("result").innerHTML = `
+<div>${script.replace(/\n/g,"<br>")}</div>
+`;
+
+updateHistory("TikTok Script Generated");
+
+}
+
+function showFeature(type){
+
+const random =
+getRandom(features[type]);
+
+document.getElementById("result").innerHTML = `
+<div>${random}</div>
+`;
+
+updateHistory(random);
+
+}
+
+function copyText(){
+
+const text =
+document.getElementById("result").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Copied 🚀");
+
+}
+
+function shareText(){
+
+const text =
+document.getElementById("result").innerText;
+
+if(navigator.share){
+
+navigator.share({
+title:"HookFlow AI",
+text:text
+});
+
+}else{
+
+alert("Sharing not supported.");
+
+}
+
+}
+
+function saveFavorite(){
+
+alert("Saved to favorites ⭐");
+
+}
+
+function fakeSubscribe(){
+
+alert("Welcome to HookFlow AI 🚀");
+
+}
+
+</script>
+
+</body>
+</html>
